@@ -18,7 +18,7 @@ Once you disk is physically replaced, add it to the RAID like so.
 
 `m2lserver@node1:/$ sudo mdadm /dev/md10 —add /dev/sdb`
 
-Once added check the RAID state. sdb and the spare disk sde should normally be switched. sdb become the spare disk and sde is the disk in which the reconstruction process will occurs.
+Once added check the RAID state. **sdb** and the spare disk sde should normally be switched. **sdb** become the spare disk and **sde** is the disk in which the reconstruction process will occurs.
 
 `m2lserver@node1:/$ mdadm —detail /dev/md10`
 
