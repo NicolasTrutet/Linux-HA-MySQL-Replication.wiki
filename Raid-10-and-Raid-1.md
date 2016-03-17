@@ -23,7 +23,7 @@ Once added check the RAID state. **sdb** and the spare disk sde should normally 
 `m2lserver@node1:/$ mdadm —detail /dev/md10`
 
 Theoretically the reconstruction time for one disk is (disk size / write speed).
-For instance a 500GB disk with a write speed of 104MB/s would take 1H20 to be rebuild.
+For instance a 500GB disk with a write speed of 104MB/s would take 1H20 to rebuild.
 
 ### RAID 1
 
