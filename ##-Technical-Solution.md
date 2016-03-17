@@ -1,5 +1,5 @@
 
-## Technical Solution
+
 _This solution has been tested on VirtualBox using two instances of Ubuntu server 14.04 LTS._
 
 
