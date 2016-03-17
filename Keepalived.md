@@ -32,5 +32,16 @@ vrrp_instance VI_1 {
 }
 ```
 
+The same configuration has to be done on the other node, but you must specify a priority of 100 because it has to be inferior to the master or active node. You also have to change the IP address
+**vrrp_unicast_bindaddress** by the node2’s IP and change address **vrrp_unicast_peer** by the node1’s IP.
+The **virtual_router_id** value must be the same on both nodes.
+
+If Keepalived is working correctly, node1 will have a priority of 103 (100 + 2) and node2 102 (100 +2) because the value associated with **weight** is 2.
+In case Keepalived detected a node is out of service, the one will see its priority down to 100 making node2 active because its priority will now be higher. Then the virtual IP will be attributed to node2. 
+
+To confirm everything is working correctly start Keepalived and execute `ifconfig` in your terminal.
+You should see the virtual IP attributed to the active node.
+
+Now from the client, perform ICMP requests to the virtual IP and shutdown the active node with the command `ip link set eth2 down `. From the client you should see a 2 seconds interruption.
 
 
