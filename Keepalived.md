@@ -32,7 +32,7 @@ vrrp_instance VI_1 {
 }
 ```
 
-The same configuration has to be done on the other node, but you must specify a priority of 100 because it has to be inferior to the master or active node. You also have to change the IP address
+The same configuration has to be done on the other node, but you must specify a priority of 100 because it has to be inferior to the master/active node. You also have to change the IP address
 **vrrp_unicast_bindaddress** by the node2’s IP and change address **vrrp_unicast_peer** by the node1’s IP.
 The **virtual_router_id** value must be the same on both nodes.
 
