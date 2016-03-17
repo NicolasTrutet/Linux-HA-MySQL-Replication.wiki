@@ -1,5 +1,5 @@
 In order to get rid of SPOF, _Single Point Of Failure_, in our two nodes cluster we need to watch when the passive node must take over, this is where Keepalived comes in. The two nodes communicate their health state by sending a ping to their pair. When the active node stop communicating Keepalived order the passive node to take over. 
-<br/>
+<br/><br/>
 But how the client knows what IP it has to send its requests to ?
 <br/>
 Keepalived is using a virtual IP address which will be the one users will send requests to, no matter which node is providing the service. The virtual IP protocol used by Keepalived is VRRP _Virtual Router Redundancy Protocol_.
