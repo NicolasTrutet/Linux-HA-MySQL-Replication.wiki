@@ -1,5 +1,6 @@
 # Linux HA & MySQL Replication Guide
 
+
 ## Purpose
 
 An web application must provide services without interruptions. If your application is hosted on one server and it suddenly shutdown your service is no longer available.
@@ -8,6 +9,17 @@ A simple solution to this problem is to set up a cluster compose of two nodes wh
 We might also face another problem. For instance, lets think about a booking application which allow users to book a conferencing room. In our context of a high availability solution, lets presume a node shutdown. The other one takes over, we know it has its own MySQL instance, but we can ask ourselves is our reservations stored in that database?
 We need to have any writes, updates and deletes operations made on the active node to be replicated in the other one in order to preserve data coherence. 
 The solution to this problem is to replicate any changes made to the active node’s database to the passive one, so when the passive becomes active the data coherence is preserved and two users cannot book the same conference room for the same date anymore.
+
+
+## Table of contents
+  1. [Technical Solution](#technical-solution)
+  1. [Terms and IP addresses used in this documentation](#terms-and-ip-addresses-used-in-this-documentation)
+  1. [Raid 10 and Raid 1](#raid-10-and-raid-1)
+  1. [Bonding Channel](#bonding-channel)
+  1. [GlusterFS](#glusterfs)
+  1. [MySQL Master-Master Replication](#replication)
+  1. [Keepalived](#keepalived)
+
 
 
 ## Technical Solution
@@ -27,7 +39,11 @@ The tools used in this solution are :
 * **GlusterFS** (Distributed file systems)
 * **MDADM** (RAID)
 
-## Terms & IP addresses used in this documentation
+[Back to Top](#table-of-contents)
+
+
+
+## Terms and IP addresses used in this documentation
 
 #### Node 1
 * Server name: **m2lserver@node1**
@@ -51,17 +67,111 @@ Virtual IP to reach the service: **10.54.0.100**
 * Type: **Bond1** _active-passive_
 * Network: **10.54.0.0/24** 
 
-## <a name="TableOfContents"></a>Table of contents
-1. [Raid 10 & Raid 1](#raid)
-2. [Bonding Channel](#bondingChannel)
-3. [Gluster FS](#glusterFS)
-4. [MySQL Master-Master Replication](#replication)
-5. [Keepalived](#keepalived)
+[Back to Top](#table-of-contents)
 
 
 
 
 
+## Raid 10 and Raid 1
+### RAID 10
+
+In order to support a crash disk we are going to set up a RAID 10 solution composed of 4 disks. This RAID will contain our MySQL data.
+
+`m2lserver@node1:/$ sudo mdadm --create /dev/md10 --level raid10 --raid-disks 4 /dev/sd[bcde]`
+
+To know the RAID capacity storage execute the following command:
+
+`m2lserver@node1:/$ mdadm —query /dev/md10`
+
+If you need to replace a failed disk in your RAID it is really important to remove it logically first.
+This example illustrate a fail disk **sdb**.
+
+`m2lserver@node1:/$ sudo mdadm /dev/md10 —remove /dev/sdb`
+
+Once you disk is physically replaced, add it to the RAID like so.
+
+`m2lserver@node1:/$ sudo mdadm /dev/md10 —add /dev/sdb`
+
+Once added check the RAID state. sdb and the spare disk sde should normally be switched. sdb become the spare disk and sde is the disk in which the reconstruction process will occurs.
+
+`m2lserver@node1:/$ mdadm —detail /dev/md10`
+
+Theoretically the reconstruction time for one disk is (disk size / write speed).
+For instance a 500GB disk with a write speed of 104MB/s would take 1H20 to be rebuild.
+
+### RAID 1
+
+This process is the same as above except that it is a RAID 1 solution composed of 2 disks. It will contain our static files.
+
+`m2lserver@node1:/$ sudo mdadm --create /dev/md1 --level raid1 --raid-disks 2 /dev/sd[fg]`
+
+[Back to Top](#table-of-contents)
+
+## Bonding Channel
+
+The bonding channel in a round-robin configuration brings redundancy and increase bandwidth at the same time. This load balancing mode transmits packets in a sequential fashion on every NIC. This solution will be used for a faster replication and for the failover to be working.
+
+The following configuration must be done in both nodes.
+Before you start check that the bonding module is installed on you machine and contain the following informations.
+
+```
+m2lserver@node1:/$ cat /etc/modules
+
+# /etc/modules: kernel modules to load at boot time.
+
+loop
+lp
+rtc
+bonding
+```
+
+Shutdown the networking communication and load the module.
+
+```
+m2lserver@node1:/$ sudo service networking bonding
+m2lserver@node1:/$ sudo modprobe bonding
+```
+
+Configure the bond’s networking interface in 0 mode, balance-rr. Then restart the networking service. The configuration file is located at /etc/network/interfaces.
+
+```
+# Set eth0 to  primary mode
+
+auto eth0
+iface eth0 inet manual
+bond-master bond0
+bond-primary eth0
+
+#eth1 backup mode
+
+auto eth1
+iface eth1 inet manual
+bond-master bond0
+
+# Network configuration of bond0 for node1.
+
+auto bond0
+iface bond0 inet static
+address 192.168.57.102
+netmask 255.255.255.0
+bond-mode balance-rr
+bond-miimon 100
+bond-slaves none
+```
+
+## GlusterFS
+
+GlusterFS is a scale-out network attached storage file systems which is easy to implement and configure. The official documentation recommend to use XSF for the file system as it is said to be better at managing a large number of small files and does not pose data coherence issue as EXT4 does due to its cache. In our case it will replicate files located in the Apache directory /var/www. 
+
+The following steps must be done in both nodes in order to make this system to work correctly.
+
+First you need to install **xfsprogs**, then format the RAID 1.
+
+```
+m2lserver@node1:/$ sudo mkfs.xsf -i size=512 -f /dev/md0
+
+```
 
 
 
