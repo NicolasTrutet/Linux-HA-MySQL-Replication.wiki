@@ -14,26 +14,26 @@ The solution to this problem is to replicate any changes made to the active node
 
 ## Sources
 
-### MYSQL
+#### MYSQL
 https://dev.mysql.com/doc/refman/5.6/en/
 
 
-### KEEPALIVED
+#### KEEPALIVED
 http://www.keepalived.org/pdf/UserGuide.pdf
 
 
 
-### GLUSTERFS
+#### GLUSTERFS
 http://www.gluster.org/community/documentation/index.php/Main_Page
 
 
 
-### BONDING CHANNEL
+#### BONDING CHANNEL
 https://help.ubuntu.com/community/UbuntuBonding
 
 
 
-### RAID MDADM
+#### RAID MDADM
 https://raid.wiki.kernel.org/index.php/RAID_setup
 
 
