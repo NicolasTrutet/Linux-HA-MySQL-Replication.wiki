@@ -14,11 +14,11 @@ The solution to this problem is to replicate any changes made to the active node
 
 ## Sources
 
-#### MYSQL
+**MYSQL**
 https://dev.mysql.com/doc/refman/5.6/en/
 
 
-#### KEEPALIVED
+**KEEPALIVED**
 http://www.keepalived.org/pdf/UserGuide.pdf
 
 
