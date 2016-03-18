@@ -15,25 +15,30 @@ The solution to this problem is to replicate any changes made to the active node
 ## Sources
 
 **MYSQL**
+<br/>
 https://dev.mysql.com/doc/refman/5.6/en/
 
 
 **KEEPALIVED**
+<br/>
 http://www.keepalived.org/pdf/UserGuide.pdf
 
 
 
-#### GLUSTERFS
+**GLUSTERFS**
+<br/>
 http://www.gluster.org/community/documentation/index.php/Main_Page
 
 
 
-#### BONDING CHANNEL
+**BONDING CHANNEL**
+<br/>
 https://help.ubuntu.com/community/UbuntuBonding
 
 
 
-#### RAID MDADM
+**RAID MDADM**
+<br/>
 https://raid.wiki.kernel.org/index.php/RAID_setup
 
 
