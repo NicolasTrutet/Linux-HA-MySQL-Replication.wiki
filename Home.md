@@ -34,7 +34,7 @@ http://www.gluster.org/community/documentation/index.php/Main_Page
 
 
 
-**BONDING CHANNEL**
+**CHANNEL BONDING**
 <br/>
 https://help.ubuntu.com/community/UbuntuBonding
 
