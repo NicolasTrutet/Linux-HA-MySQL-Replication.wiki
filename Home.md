@@ -10,3 +10,30 @@ We might also face another problem. For instance, lets think about a booking app
 We need to have any writes, updates and deletes operations made on the active node to be replicated in the other one in order to preserve data coherence. 
 The solution to this problem is to replicate any changes made to the active node’s database to the passive one, so when the passive becomes active the data coherence is preserved and two users cannot book the same conference room for the same date anymore.
 
+
+
+## Sources
+
+### MYSQL
+https://dev.mysql.com/doc/refman/5.6/en/
+
+
+### KEEPALIVED
+http://www.keepalived.org/pdf/UserGuide.pdf
+
+
+
+### GLUSTERFS
+http://www.gluster.org/community/documentation/index.php/Main_Page
+
+
+
+### BONDING CHANNEL
+https://help.ubuntu.com/community/UbuntuBonding
+
+
+
+### RAID MDADM
+https://raid.wiki.kernel.org/index.php/RAID_setup
+
+
