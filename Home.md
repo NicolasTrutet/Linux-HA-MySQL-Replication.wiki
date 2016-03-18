@@ -1,5 +1,8 @@
 # Linux HA & MySQL Replication Guide
 
+### Author
+
+<a href="">Nicolas TRUTET</a>
 
 ## Purpose
 
