@@ -43,4 +43,4 @@ https://raid.wiki.kernel.org/index.php/RAID_setup
 
 ## Author
 
-<a href="">Nicolas TRUTET</a>
+<a href="www.nicolastrutet.com">Nicolas TRUTET</a>
