@@ -1,9 +1,5 @@
 # Linux HA & MySQL Replication Guide
 
-## Author
-
-<a href="">Nicolas TRUTET</a>
-
 ## Purpose
 
 An web application must provide services without interruptions. If your application is hosted on one server and it suddenly shutdown your service is no longer available.
@@ -45,3 +41,6 @@ https://help.ubuntu.com/community/UbuntuBonding
 https://raid.wiki.kernel.org/index.php/RAID_setup
 
 
+## Author
+
+<a href="">Nicolas TRUTET</a>
