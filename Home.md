@@ -39,8 +39,3 @@ https://help.ubuntu.com/community/UbuntuBonding
 **RAID MDADM**
 <br/>
 https://raid.wiki.kernel.org/index.php/RAID_setup
-
-
-## Author
-
-<a href="http://www.nicolastrutet.com">Nicolas TRUTET</a>
